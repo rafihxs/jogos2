@@ -1,0 +1,4885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta name="theme-color" content="#090b12">
+
+  <title>Jornada da Gaby</title>
+
+  <style>
+    :root {
+      --fundo: #090b12;
+      --fundo-secundario: #0f1320;
+      --painel: rgba(20, 24, 39, 0.88);
+      --painel-claro: rgba(31, 36, 57, 0.92);
+
+      --texto: #ffffff;
+      --texto-suave: #bfc5d8;
+
+      --roxo: #8f7cff;
+      --rosa: #ff7eb6;
+      --azul: #6fd6ff;
+      --verde: #71e6b1;
+      --amarelo: #ffd875;
+
+      --borda: rgba(255, 255, 255, 0.09);
+
+      --sombra:
+        0 25px 80px rgba(0, 0, 0, 0.48);
+
+      --raio-grande: 30px;
+      --raio-medio: 20px;
+      --raio-pequeno: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+
+      font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      color: var(--texto);
+
+      background:
+        radial-gradient(
+          circle at 15% 10%,
+          rgba(143, 124, 255, 0.18),
+          transparent 32%
+        ),
+        radial-gradient(
+          circle at 90% 0%,
+          rgba(255, 126, 182, 0.12),
+          transparent 28%
+        ),
+        linear-gradient(
+          180deg,
+          #080a10 0%,
+          #0b0e17 100%
+        );
+
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+
+      position: fixed;
+      inset: 0;
+
+      pointer-events: none;
+
+      background-image:
+        linear-gradient(
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px
+        );
+
+      background-size: 38px 38px;
+
+      mask-image:
+        linear-gradient(
+          to bottom,
+          black,
+          transparent 90%
+        );
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .aplicativo {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 24px 0 50px;
+    }
+
+    .barra-superior {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 16px;
+
+      margin-bottom: 24px;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+
+      gap: 12px;
+
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .icone-marca {
+      width: 44px;
+      height: 44px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 15px;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--roxo),
+          var(--rosa)
+        );
+
+      box-shadow:
+        0 12px 32px
+        rgba(143, 124, 255, 0.3);
+    }
+
+    .texto-marca strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .texto-marca span {
+      display: block;
+
+      margin-top: 2px;
+
+      color: var(--texto-suave);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .indicador-etapa {
+      padding: 9px 13px;
+
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+
+      color: var(--texto-suave);
+      font-size: 0.86rem;
+
+      background:
+        rgba(255, 255, 255, 0.035);
+
+      backdrop-filter: blur(14px);
+    }
+
+    .tela {
+      display: none;
+
+      animation:
+        surgirTela 0.5s ease;
+    }
+
+    .tela.ativa {
+      display: block;
+    }
+
+    @keyframes surgirTela {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .inicio {
+      position: relative;
+
+      min-height: 560px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      padding:
+        clamp(30px, 6vw, 76px);
+
+      overflow: hidden;
+
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-grande);
+
+      background:
+        radial-gradient(
+          circle at 82% 18%,
+          rgba(255, 126, 182, 0.15),
+          transparent 25%
+        ),
+        radial-gradient(
+          circle at 15% 80%,
+          rgba(143, 124, 255, 0.18),
+          transparent 30%
+        ),
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.015)
+        );
+
+      box-shadow: var(--sombra);
+    }
+
+    .brilho-inicio {
+      position: absolute;
+
+      width: 300px;
+      height: 300px;
+
+      top: -90px;
+      right: -70px;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(143, 124, 255, 0.55),
+          rgba(255, 126, 182, 0.22)
+        );
+
+      filter: blur(10px);
+
+      opacity: 0.45;
+
+      animation:
+        flutuarBrilho 7s ease-in-out infinite;
+    }
+
+    @keyframes flutuarBrilho {
+      0%,
+      100% {
+        transform:
+          translateY(0)
+          scale(1);
+      }
+
+      50% {
+        transform:
+          translateY(22px)
+          scale(1.05);
+      }
+    }
+
+    .etiqueta {
+      width: max-content;
+
+      display: inline-flex;
+      align-items: center;
+
+      gap: 8px;
+
+      margin-bottom: 20px;
+      padding: 8px 12px;
+
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+
+      color: #dedaff;
+
+      font-size: 0.82rem;
+      font-weight: 700;
+
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+
+      background:
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .inicio h1 {
+      position: relative;
+
+      max-width: 760px;
+
+      font-size:
+        clamp(2.7rem, 8vw, 5.6rem);
+
+      line-height: 0.96;
+
+      letter-spacing: -0.06em;
+    }
+
+    .inicio h1 span {
+      display: block;
+
+      margin-top: 8px;
+
+      color: transparent;
+
+      background:
+        linear-gradient(
+          90deg,
+          #ffffff,
+          #c7bdff,
+          #ff9bc9
+        );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .inicio p {
+      position: relative;
+
+      max-width: 670px;
+
+      margin-top: 26px;
+
+      color: var(--texto-suave);
+
+      font-size:
+        clamp(1rem, 2.4vw, 1.18rem);
+
+      line-height: 1.75;
+    }
+
+    .acoes-inicio {
+      position: relative;
+
+      display: flex;
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      margin-top: 32px;
+    }
+
+    .botao {
+      min-height: 52px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 10px;
+
+      padding: 13px 22px;
+
+      border: none;
+      border-radius: 16px;
+
+      cursor: pointer;
+
+      color: white;
+      font-weight: 800;
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .botao:hover {
+      transform:
+        translateY(-3px);
+    }
+
+    .botao-principal {
+      background:
+        linear-gradient(
+          135deg,
+          var(--roxo),
+          var(--rosa)
+        );
+
+      box-shadow:
+        0 14px 34px
+        rgba(143, 124, 255, 0.28);
+    }
+
+    .botao-secundario {
+      border:
+        1px solid var(--borda);
+
+      background:
+        rgba(255, 255, 255, 0.045);
+
+      backdrop-filter:
+        blur(14px);
+    }
+
+    .resumo-inicio {
+      position: relative;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin-top: 38px;
+    }
+
+    .resumo-item {
+      padding: 16px;
+
+      border:
+        1px solid var(--borda);
+
+      border-radius:
+        var(--raio-pequeno);
+
+      background:
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .resumo-item strong {
+      display: block;
+
+      margin-bottom: 5px;
+
+      font-size: 1rem;
+    }
+
+    .resumo-item span {
+      color: var(--texto-suave);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 680px) {
+      .aplicativo {
+        width: min(94%, 620px);
+        padding-top: 16px;
+      }
+
+      .barra-superior {
+        align-items: flex-start;
+      }
+
+      .indicador-etapa {
+        font-size: 0.74rem;
+      }
+
+      .inicio {
+        min-height: 620px;
+        padding: 30px 22px;
+      }
+
+      .inicio h1 {
+        font-size:
+          clamp(2.6rem, 15vw, 4.4rem);
+      }
+
+      .acoes-inicio {
+        flex-direction: column;
+      }
+
+      .botao {
+        width: 100%;
+      }
+
+      .resumo-inicio {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="aplicativo">
+
+    <header class="barra-superior">
+
+      <div class="marca">
+
+        <div class="icone-marca">
+          🌙
+        </div>
+
+        <div class="texto-marca">
+          <strong>Jornada da Gaby</strong>
+          <span>Um jogo feito com carinho</span>
+        </div>
+
+      </div>
+
+      <div class="indicador-etapa">
+        Etapa 1 • Início
+      </div>
+
+    </header>
+
+    <section
+      id="telaInicio"
+      class="tela ativa"
+    >
+
+      <div class="inicio">
+
+        <div class="brilho-inicio"></div>
+
+        <div class="etiqueta">
+          ✦ Uma experiência para Gaby
+        </div>
+
+        <h1>
+          Todo sentimento
+          <span>esconde uma história.</span>
+        </h1>
+
+        <p>
+          Aqui, cada escolha revela uma nova mensagem,
+          cada caixa guarda uma surpresa e cada caminho
+          mostra que você não precisa enfrentar tudo sozinha.
+        </p>
+
+        <div class="acoes-inicio">
+
+          <button
+            class="botao botao-principal"
+            onclick="abrirMenu()"
+          >
+            Começar a jornada
+            <span>→</span>
+          </button>
+
+          <button
+            class="botao botao-secundario"
+            onclick="mostrarIntroducao()"
+          >
+            O que existe aqui?
+          </button>
+
+        </div>
+
+        <div class="resumo-inicio">
+
+          <div class="resumo-item">
+            <strong>🎁 Mistérios</strong>
+
+            <span>
+              Caixas com mensagens,
+              curiosidades e segredos.
+            </span>
+          </div>
+
+          <div class="resumo-item">
+            <strong>🎭 Decisões</strong>
+
+            <span>
+              Escolhas que mudam
+              os acontecimentos e o final.
+            </span>
+          </div>
+
+          <div class="resumo-item">
+            <strong>❤️ Acolhimento</strong>
+
+            <span>
+              Uma experiência feita
+              para lembrar o valor dela.
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+      <!-- ========================= -->
+    <!-- MENU PRINCIPAL -->
+    <!-- ========================= -->
+
+    <section
+      id="menuPrincipal"
+      class="tela"
+    >
+
+      <div class="menu">
+
+        <h2>
+          Escolha por onde deseja começar 🌙
+        </h2>
+
+        <p>
+          Cada jogo oferece uma experiência diferente.
+          Você pode jogar quantas vezes quiser.
+          Algumas escolhas desbloqueiam segredos.
+        </p>
+
+        <div class="cards-menu">
+
+          <div class="card-jogo">
+
+            <div class="emoji">
+              🎁
+            </div>
+
+            <h3>
+              As 100 Caixas da Gaby
+            </h3>
+
+            <p>
+
+              Abra caixas misteriosas.
+
+              Descubra mensagens.
+
+              Curiosidades.
+
+              Minijogos.
+
+              Lembranças.
+
+              Segredos.
+
+              E recompensas.
+
+            </p>
+
+            <button
+              class="botao botao-principal"
+              onclick="abrirCaixas()"
+            >
+
+              Entrar
+
+            </button>
+
+          </div>
+
+          <div class="card-jogo">
+
+            <div class="emoji">
+              🎭
+            </div>
+
+            <h3>
+              E Se Eu Escolhesse?
+            </h3>
+
+            <p>
+
+              Um jogo onde
+              cada decisão muda
+              completamente
+              a história
+              e também
+              o final.
+
+            </p>
+
+            <button
+              class="botao botao-principal"
+              onclick="abrirHistoria()"
+            >
+
+              Jogar
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <button
+
+          class="botao botao-secundario"
+
+          onclick="voltarInicio()"
+
+        >
+
+          ← Voltar
+
+        </button>
+
+      </div>
+
+    </section>
+
+<style>
+
+.menu{
+
+margin-top:30px;
+
+padding:35px;
+
+background:rgba(255,255,255,.04);
+
+border-radius:30px;
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+}
+
+.menu h2{
+
+font-size:38px;
+
+margin-bottom:15px;
+
+}
+
+.menu p{
+
+color:#bfc5d8;
+
+line-height:1.7;
+
+margin-bottom:35px;
+
+}
+
+.cards-menu{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+margin-bottom:30px;
+
+}
+
+.card-jogo{
+
+padding:28px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.03);
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.3s;
+
+}
+
+.card-jogo:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+}
+
+.card-jogo .emoji{
+
+font-size:60px;
+
+margin-bottom:18px;
+
+}
+
+.card-jogo h3{
+
+font-size:28px;
+
+margin-bottom:15px;
+
+}
+
+.card-jogo p{
+
+line-height:1.8;
+
+font-size:15px;
+
+margin-bottom:25px;
+
+}
+
+</style>
+
+<script>
+
+function esconderTudo(){
+
+document.querySelectorAll(".tela").forEach(t=>{
+
+t.classList.remove("ativa");
+
+});
+
+}
+
+function abrirMenu(){
+
+esconderTudo();
+
+document
+
+.getElementById("menuPrincipal")
+
+.classList
+
+.add("ativa");
+
+}
+
+function voltarInicio(){
+
+esconderTudo();
+
+document
+
+.getElementById("telaInicio")
+
+.classList
+
+.add("ativa");
+
+}
+
+function mostrarIntroducao(){
+
+alert(
+
+"Bem-vinda, Gaby ❤️\n\nEste lugar foi criado para que você descubra mensagens, faça escolhas e encontre pequenos momentos de carinho ao longo da jornada."
+
+);
+
+}
+
+</script> 
+    <!-- ========================= -->
+    <!-- JOGO DAS CAIXAS -->
+    <!-- ========================= -->
+
+    <section
+      id="telaCaixas"
+      class="tela"
+    >
+
+      <div class="painel-caixas">
+
+        <div class="cabecalho-jogo">
+
+          <div>
+            <span class="mini-etiqueta">
+              🎁 Jogo 1
+            </span>
+
+            <h2>
+              As Caixas da Gaby
+            </h2>
+
+            <p>
+              Cada caixa guarda uma mensagem,
+              uma curiosidade, um desafio
+              ou uma surpresa especial.
+            </p>
+          </div>
+
+          <button
+            class="botao botao-secundario"
+            onclick="abrirMenu()"
+          >
+            ← Menu
+          </button>
+
+        </div>
+
+        <div class="painel-status">
+
+          <div class="status-item">
+            <span>Caixas abertas</span>
+
+            <strong id="contadorCaixas">
+              0 / 30
+            </strong>
+          </div>
+
+          <div class="status-item">
+            <span>Corações</span>
+
+            <strong id="contadorCoracoes">
+              0 ❤️
+            </strong>
+          </div>
+
+          <div class="status-item">
+            <span>Segredos</span>
+
+            <strong id="contadorSegredos">
+              0 🔑
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="barra-progresso">
+
+          <div
+            id="progressoCaixas"
+            class="progresso-preenchimento"
+          ></div>
+
+        </div>
+
+        <div
+          id="gradeCaixas"
+          class="grade-caixas"
+        ></div>
+
+        <div class="acoes-caixas">
+
+          <button
+            class="botao botao-secundario"
+            onclick="reiniciarCaixas()"
+          >
+            Reiniciar caixas
+          </button>
+
+          <button
+            id="botaoHistoria"
+            class="botao botao-principal bloqueado"
+            onclick="abrirHistoriaPelasCaixas()"
+          >
+            🔒 História bloqueada
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MODAL DAS CAIXAS -->
+
+    <div
+      id="modalCaixa"
+      class="modal"
+    >
+
+      <div class="modal-conteudo">
+
+        <button
+          class="fechar-modal"
+          onclick="fecharModalCaixa()"
+          aria-label="Fechar"
+        >
+          ×
+        </button>
+
+        <div
+          id="iconeModalCaixa"
+          class="icone-modal"
+        >
+          💌
+        </div>
+
+        <span
+          id="tipoModalCaixa"
+          class="tipo-modal"
+        >
+          Mensagem
+        </span>
+
+        <h3 id="tituloModalCaixa">
+          Uma surpresa para você
+        </h3>
+
+        <p id="textoModalCaixa">
+          Você encontrou uma nova mensagem.
+        </p>
+
+        <button
+          class="botao botao-principal"
+          onclick="fecharModalCaixa()"
+        >
+          Guardar no coração
+        </button>
+
+      </div>
+
+    </div>
+
+<style>
+
+.painel-caixas {
+  padding: 34px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  box-shadow: var(--sombra);
+}
+
+.cabecalho-jogo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 26px;
+}
+
+.cabecalho-jogo h2 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+
+  font-size:
+    clamp(2rem, 5vw, 3.8rem);
+
+  letter-spacing: -0.045em;
+}
+
+.cabecalho-jogo p {
+  max-width: 640px;
+
+  color: var(--texto-suave);
+
+  line-height: 1.7;
+}
+
+.mini-etiqueta {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 11px;
+
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+
+  color: #dedaff;
+
+  font-size: 0.8rem;
+  font-weight: 800;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+}
+
+.painel-status {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.status-item {
+  padding: 17px;
+
+  border: 1px solid var(--borda);
+  border-radius: 17px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+}
+
+.status-item span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+.status-item strong {
+  font-size: 1.08rem;
+}
+
+.barra-progresso {
+  width: 100%;
+  height: 11px;
+
+  margin-bottom: 28px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.07);
+}
+
+.progresso-preenchimento {
+  width: 0%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--roxo),
+      var(--rosa),
+      var(--azul)
+    );
+
+  transition: width 0.4s ease;
+}
+
+.grade-caixas {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap: 13px;
+}
+
+.caixa-misteriosa {
+  position: relative;
+
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px;
+
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  color: white;
+
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      #292e48,
+      #171b2d
+    );
+
+  box-shadow:
+    0 12px 28px
+    rgba(0, 0, 0, 0.25);
+
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.caixa-misteriosa:hover {
+  transform:
+    translateY(-5px)
+    scale(1.03);
+
+  border-color:
+    rgba(143, 124, 255, 0.42);
+
+  box-shadow:
+    0 17px 34px
+    rgba(0, 0, 0, 0.36);
+}
+
+.caixa-misteriosa.aberta {
+  cursor: default;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(113, 230, 177, 0.17),
+      rgba(143, 124, 255, 0.12)
+    );
+
+  opacity: 0.76;
+}
+
+.caixa-misteriosa.aberta:hover {
+  transform: none;
+}
+
+.icone-caixa {
+  font-size:
+    clamp(1.5rem, 4vw, 2.4rem);
+}
+
+.numero-caixa {
+  position: absolute;
+
+  right: 8px;
+  bottom: 7px;
+
+  color:
+    rgba(255, 255, 255, 0.52);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.caixa-especial {
+  border-color:
+    rgba(255, 216, 117, 0.35);
+
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.17),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 216, 117, 0.24),
+      rgba(143, 124, 255, 0.17)
+    );
+}
+
+.acoes-caixas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-top: 26px;
+}
+
+.bloqueado {
+  filter: grayscale(0.4);
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background:
+    rgba(4, 5, 9, 0.78);
+
+  backdrop-filter:
+    blur(14px);
+}
+
+.modal.ativo {
+  display: flex;
+
+  animation:
+    aparecerModal 0.28s ease;
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-conteudo {
+  position: relative;
+
+  width: min(100%, 520px);
+
+  padding: 36px 27px 28px;
+
+  text-align: center;
+
+  border: 1px solid var(--borda);
+  border-radius: 26px;
+
+  background:
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(255, 126, 182, 0.15),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      #171b2a,
+      #0e111b
+    );
+
+  box-shadow:
+    0 30px 90px
+    rgba(0, 0, 0, 0.62);
+}
+
+.fechar-modal {
+  position: absolute;
+
+  top: 12px;
+  right: 15px;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  color: white;
+  font-size: 1.6rem;
+
+  background:
+    rgba(255, 255, 255, 0.055);
+}
+
+.icone-modal {
+  margin-bottom: 13px;
+
+  font-size: 4rem;
+}
+
+.tipo-modal {
+  display: inline-block;
+
+  margin-bottom: 12px;
+  padding: 7px 11px;
+
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+
+  color: #d7d2ff;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+}
+
+.modal-conteudo h3 {
+  margin-bottom: 14px;
+
+  font-size:
+    clamp(1.6rem, 6vw, 2.4rem);
+}
+
+.modal-conteudo p {
+  margin-bottom: 24px;
+
+  color: var(--texto-suave);
+
+  line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+
+  .painel-caixas {
+    padding: 24px 17px;
+  }
+
+  .cabecalho-jogo {
+    flex-direction: column;
+  }
+
+  .painel-status {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-caixas {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .acoes-caixas {
+    flex-direction: column;
+  }
+
+  .acoes-caixas .botao {
+    width: 100%;
+  }
+
+}
+
+</style>
+
+<script>
+
+const totalDeCaixas = 30;
+
+let caixasAbertas = 0;
+let coracoesEncontrados = 0;
+let segredosEncontrados = 0;
+
+let caixasJaAbertas = [];
+
+const conteudosDasCaixas = [
+
+  {
+    tipo: "Mensagem",
+    icone: "💌",
+    titulo: "Você não precisa provar nada hoje",
+    texto:
+      "Gaby, existir, continuar e tentar já é muito. Nem todo dia precisa ser produtivo para ter valor."
+  },
+
+  {
+    tipo: "Acolhimento",
+    icone: "🤍",
+    titulo: "Descansar também é continuar",
+    texto:
+      "Descansar não apaga sua força. Às vezes, é justamente o que permite que ela volte."
+  },
+
+  {
+    tipo: "Curiosidade",
+    icone: "🧠",
+    titulo: "Seu corpo percebe segurança",
+    texto:
+      "Momentos de acolhimento podem ajudar o corpo a sair do estado de alerta. Uma conversa tranquila também pode ser uma forma de cuidado."
+  },
+
+  {
+    tipo: "Mensagem",
+    icone: "🌙",
+    titulo: "Sobre os dias silenciosos",
+    texto:
+      "Mesmo quando você fala pouco, sente muito ou só quer ficar quieta, você continua merecendo carinho."
+  },
+
+  {
+    tipo: "Carinho",
+    icone: "❤️",
+    titulo: "Uma coisa que nunca muda",
+    texto:
+      "O Rafihx continua escolhendo você, inclusive nos dias em que você não consegue enxergar tudo de bonito que existe em si mesma."
+  },
+
+  {
+    tipo: "Curiosidade",
+    icone: "✨",
+    titulo: "Pequenas pausas importam",
+    texto:
+      "Alguns minutos respirando, bebendo água ou ficando em silêncio podem ajudar a mente a desacelerar."
+  },
+
+  {
+    tipo: "Desafio",
+    icone: "🌿",
+    titulo: "Desafio de dez segundos",
+    texto:
+      "Respire devagar. Solte os ombros. Pense em uma coisa pequena que fez você continuar hoje."
+  },
+
+  {
+    tipo: "Mensagem",
+    icone: "🌸",
+    titulo: "Seu jeito não é um defeito",
+    texto:
+      "Você sente com intensidade. Isso pode cansar, mas também mostra o tamanho do coração que existe em você."
+  },
+
+  {
+    tipo: "Apoio",
+    icone: "🫂",
+    titulo: "Você pode pedir colo",
+    texto:
+      "Pedir apoio não faz você fraca. Significa apenas que você não precisa carregar tudo sozinha."
+  },
+
+  {
+    tipo: "Mensagem",
+    icone: "☀️",
+    titulo: "Ainda existe amanhã",
+    texto:
+      "Um dia difícil não decide toda a sua história. Amanhã pode trazer uma sensação diferente."
+  },
+
+  {
+    tipo: "Curiosidade",
+    icone: "💭",
+    titulo: "Pensamentos não são ordens",
+    texto:
+      "Um pensamento ruim pode parecer verdadeiro e ainda assim não definir quem você é nem o que vai acontecer."
+  },
+
+  {
+    tipo: "Carinho",
+    icone: "🌻",
+    titulo: "Alguém percebe seu esforço",
+    texto:
+      "Talvez nem todo mundo veja o quanto você tenta. Mas aqui existe alguém que olha para você com orgulho."
+  },
+
+  {
+    tipo: "Desafio",
+    icone: "💖",
+    titulo: "Escolha uma palavra",
+    texto:
+      "Escolha uma palavra para levar com você agora: calma, coragem, descanso ou esperança."
+  },
+
+  {
+    tipo: "Mensagem",
+    icone: "🦋",
+    titulo: "Mudanças também podem ser leves",
+    texto:
+      "Você não precisa mudar tudo de uma vez. Pequenos passos também transformam caminhos."
+  },
+
+  {
+    tipo: "Acolhimento",
+    icone: "🌧️",
+    titulo: "Você pode ter um dia ruim",
+    texto:
+      "Ter um dia ruim não faz de você uma pessoa ruim. Apenas significa que hoje foi pesado."
+  },
+
+  {
+    tipo: "Carinho",
+    icone: "💗",
+    titulo: "Você faz diferença",
+    texto:
+      "Sua presença, suas conversas e até os seus pequenos jeitos deixam marcas bonitas em quem ama você."
+  },
+
+  {
+    tipo: "Curiosidade",
+    icone: "😴",
+    titulo: "O cansaço muda a percepção",
+    texto:
+      "Quando estamos cansados, problemas pequenos podem parecer maiores. Às vezes, a mente precisa de pausa antes de respostas."
+  },
+
+  {
+    tipo: "Mensagem",
+    icone: "⭐",
+    titulo: "Continue do seu jeito",
+    texto:
+      "Você não precisa seguir no ritmo de todo mundo. O seu caminho pode ser mais lento e ainda assim ser lindo."
+  },
+
+  {
+    tipo: "Apoio",
+    icone: "🤝",
+    titulo: "Aceitar ajuda também é coragem",
+    texto:
+      "Ser forte não significa fazer tudo sozinha. Também existe força em dizer: hoje eu preciso de você."
+  },
+
+  {
+    tipo: "Mensagem",
+    icone: "💎",
+    titulo: "Você continua preciosa",
+    texto:
+      "Cansaço, insegurança e mudanças de humor não diminuem o seu valor."
+  }
+
+];
+
+const caixasEspeciais = {
+
+  6: {
+    tipo: "Segredo",
+    icone: "🔑",
+    titulo: "Primeira chave encontrada",
+    texto:
+      "Você encontrou uma chave secreta. Ela será importante para desbloquear novos caminhos."
+  },
+
+  13: {
+    tipo: "Segredo",
+    icone: "🗝️",
+    titulo: "A chave da coragem",
+    texto:
+      "Coragem nem sempre é enfrentar tudo. Às vezes, coragem é admitir que está cansada."
+  },
+
+  21: {
+    tipo: "Segredo",
+    icone: "🌟",
+    titulo: "Um fragmento escondido",
+    texto:
+      "Você descobriu uma lembrança secreta: em qualquer caminho, você continua sendo importante."
+  },
+
+  28: {
+    tipo: "Segredo",
+    icone: "👑",
+    titulo: "Caixa real da Gaby",
+    texto:
+      "Esta caixa só existe porque a personagem principal desta história é você."
+  }
+
+};
+
+function abrirCaixas() {
+
+  esconderTudo();
+
+  document
+    .getElementById("telaCaixas")
+    .classList
+    .add("ativa");
+
+  criarGradeDasCaixas();
+
+}
+
+function criarGradeDasCaixas() {
+
+  const grade =
+    document.getElementById("gradeCaixas");
+
+  grade.innerHTML = "";
+
+  for (
+    let numero = 1;
+    numero <= totalDeCaixas;
+    numero++
+  ) {
+
+    const caixa =
+      document.createElement("button");
+
+    caixa.className =
+      "caixa-misteriosa";
+
+    if (caixasEspeciais[numero]) {
+      caixa.classList.add("caixa-especial");
+    }
+
+    if (caixasJaAbertas.includes(numero)) {
+      caixa.classList.add("aberta");
+    }
+
+    caixa.innerHTML = `
+      <span class="icone-caixa">
+        ${
+          caixasJaAbertas.includes(numero)
+          ? "💌"
+          : "🎁"
+        }
+      </span>
+
+      <span class="numero-caixa">
+        ${numero}
+      </span>
+    `;
+
+    caixa.onclick = function() {
+
+      abrirUmaCaixa(
+        numero,
+        caixa
+      );
+
+    };
+
+    grade.appendChild(caixa);
+
+  }
+
+  atualizarStatusDasCaixas();
+
+}
+
+function abrirUmaCaixa(
+  numero,
+  elemento
+) {
+
+  if (
+    caixasJaAbertas.includes(numero)
+  ) {
+
+    mostrarModalCaixa(
+      {
+        tipo: "Caixa aberta",
+        icone: "💌",
+        titulo: "Você já abriu esta caixa",
+        texto:
+          "A mensagem continua guardada com você."
+      }
+    );
+
+    return;
+
+  }
+
+  caixasJaAbertas.push(numero);
+
+  caixasAbertas++;
+
+  coracoesEncontrados +=
+    Math.floor(
+      Math.random() * 4
+    ) + 1;
+
+  elemento.classList.add("aberta");
+
+  elemento.innerHTML = `
+    <span class="icone-caixa">
+      💌
+    </span>
+
+    <span class="numero-caixa">
+      ${numero}
+    </span>
+  `;
+
+  let conteudo;
+
+  if (caixasEspeciais[numero]) {
+
+    conteudo =
+      caixasEspeciais[numero];
+
+    segredosEncontrados++;
+
+  } else {
+
+    const indice =
+      (
+        numero +
+        caixasAbertas +
+        coracoesEncontrados
+      )
+      %
+      conteudosDasCaixas.length;
+
+    conteudo =
+      conteudosDasCaixas[indice];
+
+  }
+
+  mostrarModalCaixa(conteudo);
+
+  atualizarStatusDasCaixas();
+
+  salvarProgressoCaixas();
+
+}
+
+function mostrarModalCaixa(conteudo) {
+
+  document
+    .getElementById("iconeModalCaixa")
+    .textContent =
+    conteudo.icone;
+
+  document
+    .getElementById("tipoModalCaixa")
+    .textContent =
+    conteudo.tipo;
+
+  document
+    .getElementById("tituloModalCaixa")
+    .textContent =
+    conteudo.titulo;
+
+  document
+    .getElementById("textoModalCaixa")
+    .textContent =
+    conteudo.texto;
+
+  document
+    .getElementById("modalCaixa")
+    .classList
+    .add("ativo");
+
+}
+
+function fecharModalCaixa() {
+
+  document
+    .getElementById("modalCaixa")
+    .classList
+    .remove("ativo");
+
+}
+
+function atualizarStatusDasCaixas() {
+
+  document
+    .getElementById("contadorCaixas")
+    .textContent =
+    `${caixasAbertas} / ${totalDeCaixas}`;
+
+  document
+    .getElementById("contadorCoracoes")
+    .textContent =
+    `${coracoesEncontrados} ❤️`;
+
+  document
+    .getElementById("contadorSegredos")
+    .textContent =
+    `${segredosEncontrados} 🔑`;
+
+  const porcentagem =
+    (
+      caixasAbertas /
+      totalDeCaixas
+    ) * 100;
+
+  document
+    .getElementById("progressoCaixas")
+    .style
+    .width =
+    `${porcentagem}%`;
+
+  const botaoHistoria =
+    document.getElementById(
+      "botaoHistoria"
+    );
+
+  if (caixasAbertas >= 10) {
+
+    botaoHistoria.classList.remove(
+      "bloqueado"
+    );
+
+    botaoHistoria.innerHTML =
+      "🎭 Desbloquear jogo de decisões";
+
+  } else {
+
+    const faltam =
+      10 - caixasAbertas;
+
+    botaoHistoria.innerHTML =
+      `🔒 Abra mais ${faltam} caixas`;
+
+  }
+
+}
+
+function abrirHistoriaPelasCaixas() {
+
+  if (caixasAbertas < 10) {
+    return;
+  }
+
+  abrirHistoria();
+
+}
+
+function reiniciarCaixas() {
+
+  caixasAbertas = 0;
+  coracoesEncontrados = 0;
+  segredosEncontrados = 0;
+
+  caixasJaAbertas = [];
+
+  localStorage.removeItem(
+    "progressoCaixasGaby"
+  );
+
+  criarGradeDasCaixas();
+
+}
+
+function salvarProgressoCaixas() {
+
+  const progresso = {
+
+    caixasAbertas:
+      caixasAbertas,
+
+    coracoesEncontrados:
+      coracoesEncontrados,
+
+    segredosEncontrados:
+      segredosEncontrados,
+
+    caixasJaAbertas:
+      caixasJaAbertas
+
+  };
+
+  localStorage.setItem(
+
+    "progressoCaixasGaby",
+
+    JSON.stringify(progresso)
+
+  );
+
+}
+
+function carregarProgressoCaixas() {
+
+  const salvo =
+    localStorage.getItem(
+      "progressoCaixasGaby"
+    );
+
+  if (!salvo) {
+    return;
+  }
+
+  try {
+
+    const progresso =
+      JSON.parse(salvo);
+
+    caixasAbertas =
+      progresso.caixasAbertas || 0;
+
+    coracoesEncontrados =
+      progresso.coracoesEncontrados || 0;
+
+    segredosEncontrados =
+      progresso.segredosEncontrados || 0;
+
+    caixasJaAbertas =
+      progresso.caixasJaAbertas || [];
+
+  } catch (erro) {
+
+    console.log(
+      "Não foi possível carregar o progresso."
+    );
+
+  }
+
+}
+
+carregarProgressoCaixas();
+
+</script>
+    <!-- ========================= -->
+    <!-- JOGO DE DECISÕES -->
+    <!-- ========================= -->
+
+    <section
+      id="telaHistoria"
+      class="tela"
+    >
+
+      <div class="painel-historia">
+
+        <div class="cabecalho-historia">
+
+          <div>
+
+            <span class="mini-etiqueta">
+              🎭 Jogo 2
+            </span>
+
+            <h2>
+              E Se Eu Escolhesse?
+            </h2>
+
+            <p>
+              Cada decisão muda os sentimentos,
+              os acontecimentos e o final da história.
+            </p>
+
+          </div>
+
+          <button
+            class="botao botao-secundario"
+            onclick="abrirMenu()"
+          >
+            ← Menu
+          </button>
+
+        </div>
+
+        <!-- INDICADORES -->
+
+        <div class="indicadores-historia">
+
+          <div class="indicador-emocional">
+
+            <div class="indicador-topo">
+              <span>❤️ Esperança</span>
+              <strong id="valorEsperanca">50</strong>
+            </div>
+
+            <div class="barra-indicador">
+              <div
+                id="barraEsperanca"
+                class="barra-valor"
+              ></div>
+            </div>
+
+          </div>
+
+          <div class="indicador-emocional">
+
+            <div class="indicador-topo">
+              <span>🌙 Energia</span>
+              <strong id="valorEnergia">50</strong>
+            </div>
+
+            <div class="barra-indicador">
+              <div
+                id="barraEnergia"
+                class="barra-valor"
+              ></div>
+            </div>
+
+          </div>
+
+          <div class="indicador-emocional">
+
+            <div class="indicador-topo">
+              <span>🌸 Coragem</span>
+              <strong id="valorCoragem">50</strong>
+            </div>
+
+            <div class="barra-indicador">
+              <div
+                id="barraCoragem"
+                class="barra-valor"
+              ></div>
+            </div>
+
+          </div>
+
+          <div class="indicador-emocional">
+
+            <div class="indicador-topo">
+              <span>🤝 Apoio</span>
+              <strong id="valorApoio">50</strong>
+            </div>
+
+            <div class="barra-indicador">
+              <div
+                id="barraApoio"
+                class="barra-valor"
+              ></div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CARTÃO DA HISTÓRIA -->
+
+        <div
+          id="cartaoHistoria"
+          class="cartao-historia"
+        >
+
+          <div class="progresso-capitulos">
+
+            <span id="capituloAtual">
+              Capítulo 1 de 7
+            </span>
+
+            <div class="linha-capitulos">
+
+              <div
+                id="linhaProgressoHistoria"
+                class="linha-progresso-historia"
+              ></div>
+
+            </div>
+
+          </div>
+
+          <div
+            id="iconeHistoria"
+            class="icone-historia"
+          >
+            🌅
+          </div>
+
+          <span
+            id="horarioHistoria"
+            class="horario-historia"
+          >
+            06:40
+          </span>
+
+          <h3 id="tituloHistoria">
+            O começo de um novo dia
+          </h3>
+
+          <p id="textoHistoria">
+            Gaby acorda e sente que o dia começou
+            mais pesado do que deveria.
+          </p>
+
+          <div
+            id="mensagemConsequencia"
+            class="mensagem-consequencia"
+          ></div>
+
+          <div
+            id="opcoesHistoria"
+            class="opcoes-historia"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+<style>
+
+.painel-historia {
+  padding: 34px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  box-shadow: var(--sombra);
+}
+
+.cabecalho-historia {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 25px;
+}
+
+.cabecalho-historia h2 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+
+  font-size:
+    clamp(2rem, 5vw, 3.8rem);
+
+  letter-spacing: -0.045em;
+}
+
+.cabecalho-historia p {
+  max-width: 650px;
+
+  color: var(--texto-suave);
+  line-height: 1.7;
+}
+
+.indicadores-historia {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-bottom: 24px;
+}
+
+.indicador-emocional {
+  padding: 15px;
+
+  border: 1px solid var(--borda);
+  border-radius: 17px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+}
+
+.indicador-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 11px;
+
+  font-size: 0.84rem;
+}
+
+.indicador-topo span {
+  color: var(--texto-suave);
+}
+
+.indicador-topo strong {
+  font-size: 0.9rem;
+}
+
+.barra-indicador {
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+}
+
+.barra-valor {
+  width: 50%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--roxo),
+      var(--rosa)
+    );
+
+  transition:
+    width 0.45s ease;
+}
+
+.cartao-historia {
+  position: relative;
+
+  min-height: 520px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding:
+    clamp(25px, 6vw, 58px);
+
+  overflow: hidden;
+
+  border: 1px solid var(--borda);
+  border-radius: 27px;
+
+  background:
+    radial-gradient(
+      circle at 82% 12%,
+      rgba(111, 214, 255, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(143, 124, 255, 0.15),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.018)
+    );
+}
+
+.progresso-capitulos {
+  position: absolute;
+
+  top: 22px;
+  left: 24px;
+  right: 24px;
+}
+
+.progresso-capitulos span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+.linha-capitulos {
+  width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.07);
+}
+
+.linha-progresso-historia {
+  width: 0%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--azul),
+      var(--roxo),
+      var(--rosa)
+    );
+
+  transition:
+    width 0.45s ease;
+}
+
+.icone-historia {
+  margin-top: 35px;
+  margin-bottom: 13px;
+
+  font-size:
+    clamp(3.3rem, 10vw, 5.8rem);
+
+  animation:
+    flutuarIconeHistoria
+    4s ease-in-out infinite;
+}
+
+@keyframes flutuarIconeHistoria {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-7px);
+  }
+
+}
+
+.horario-historia {
+  width: max-content;
+
+  display: inline-flex;
+
+  margin-bottom: 12px;
+  padding: 6px 10px;
+
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+}
+
+.cartao-historia h3 {
+  max-width: 760px;
+
+  margin-bottom: 15px;
+
+  font-size:
+    clamp(1.8rem, 6vw, 3.4rem);
+
+  letter-spacing: -0.04em;
+}
+
+.cartao-historia > p {
+  max-width: 760px;
+
+  color: var(--texto-suave);
+
+  font-size:
+    clamp(0.98rem, 2.4vw, 1.12rem);
+
+  line-height: 1.78;
+}
+
+.opcoes-historia {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 27px;
+}
+
+.opcao-historia {
+  min-height: 80px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 16px;
+
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  color: white;
+  text-align: left;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.opcao-historia:hover {
+  transform:
+    translateY(-3px);
+
+  border-color:
+    rgba(143, 124, 255, 0.45);
+
+  background:
+    rgba(143, 124, 255, 0.09);
+}
+
+.opcao-historia-icone {
+  min-width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+
+  font-size: 1.4rem;
+
+  background:
+    rgba(255, 255, 255, 0.055);
+}
+
+.opcao-historia-texto strong {
+  display: block;
+
+  margin-bottom: 4px;
+}
+
+.opcao-historia-texto span {
+  display: block;
+
+  color: var(--texto-suave);
+
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.mensagem-consequencia {
+  display: none;
+
+  margin-top: 20px;
+  padding: 16px;
+
+  border-left:
+    3px solid var(--roxo);
+
+  border-radius: 7px 15px 15px 7px;
+
+  color: #e4e1f6;
+
+  line-height: 1.65;
+
+  background:
+    rgba(143, 124, 255, 0.08);
+}
+
+.mensagem-consequencia.visivel {
+  display: block;
+
+  animation:
+    surgirConsequencia
+    0.35s ease;
+}
+
+@keyframes surgirConsequencia {
+
+  from {
+    opacity: 0;
+    transform:
+      translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0);
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .indicadores-historia {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .painel-historia {
+    padding: 24px 16px;
+  }
+
+  .cabecalho-historia {
+    flex-direction: column;
+  }
+
+  .indicadores-historia {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cartao-historia {
+    min-height: 590px;
+
+    padding:
+      80px 20px 25px;
+  }
+
+  .opcoes-historia {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+
+<script>
+
+let capituloHistoria = 0;
+
+let atributosHistoria = {
+
+  esperanca: 50,
+  energia: 50,
+  coragem: 50,
+  apoio: 50
+
+};
+
+let escolhasRealizadas = [];
+
+const capitulosHistoria = [
+
+  {
+
+    icone: "🌅",
+
+    horario: "06:40",
+
+    titulo:
+      "O começo de um novo dia",
+
+    texto:
+      "Gaby abre os olhos e percebe que o corpo ainda está cansado. A rotina parece ter começado antes mesmo de ela conseguir respirar direito.",
+
+    opcoes: [
+
+      {
+
+        icone: "☀️",
+
+        titulo:
+          "Levantar e enfrentar o dia",
+
+        descricao:
+          "Tentar começar mesmo sem muita energia.",
+
+        efeitos: {
+
+          esperanca: 5,
+          energia: -10,
+          coragem: 8,
+          apoio: 0
+
+        },
+
+        consequencia:
+          "Você decide levantar. O cansaço ainda existe, mas uma pequena sensação de coragem aparece.",
+
+        escolha:
+          "levantar"
+
+      },
+
+      {
+
+        icone: "🌙",
+
+        titulo:
+          "Respirar por mais alguns minutos",
+
+        descricao:
+          "Dar um pequeno espaço para o corpo acordar.",
+
+        efeitos: {
+
+          esperanca: 4,
+          energia: 10,
+          coragem: 2,
+          apoio: 2
+
+        },
+
+        consequencia:
+          "Você respeita o próprio ritmo. O mundo pode esperar alguns minutos enquanto você recupera o fôlego.",
+
+        escolha:
+          "respirar"
+
+      },
+
+      {
+
+        icone: "🎭",
+
+        titulo:
+          "Fingir que está tudo bem",
+
+        descricao:
+          "Guardar o que sente e seguir normalmente.",
+
+        efeitos: {
+
+          esperanca: -6,
+          energia: -8,
+          coragem: -3,
+          apoio: -7
+
+        },
+
+        consequencia:
+          "Você tenta esconder o peso, mas sentimentos ignorados continuam ocupando espaço por dentro.",
+
+        escolha:
+          "fingir"
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    icone: "💼",
+
+    horario: "09:25",
+
+    titulo:
+      "A rotina começa a pesar",
+
+    texto:
+      "No trabalho, novas tarefas aparecem antes mesmo de as antigas terminarem. A sensação é de que tudo precisa ser resolvido ao mesmo tempo.",
+
+    opcoes: [
+
+      {
+
+        icone: "📋",
+
+        titulo:
+          "Organizar por prioridade",
+
+        descricao:
+          "Separar o urgente do que pode esperar.",
+
+        efeitos: {
+
+          esperanca: 6,
+          energia: 4,
+          coragem: 5,
+          apoio: 0
+
+        },
+
+        consequencia:
+          "Ao organizar as tarefas, o caos perde um pouco da força. Nem tudo precisa acontecer de uma vez.",
+
+        escolha:
+          "organizar"
+
+      },
+
+      {
+
+        icone: "🤝",
+
+        titulo:
+          "Pedir ajuda",
+
+        descricao:
+          "Dividir parte do peso com alguém.",
+
+        efeitos: {
+
+          esperanca: 7,
+          energia: 6,
+          coragem: 6,
+          apoio: 12
+
+        },
+
+        consequencia:
+          "Você percebe que pedir ajuda não diminui sua capacidade. Apenas impede que todo o peso fique em um único coração.",
+
+        escolha:
+          "pedir-ajuda"
+
+      },
+
+      {
+
+        icone: "📦",
+
+        titulo:
+          "Fazer tudo sozinha",
+
+        descricao:
+          "Tentar resolver cada tarefa sem apoio.",
+
+        efeitos: {
+
+          esperanca: -4,
+          energia: -13,
+          coragem: 4,
+          apoio: -8
+
+        },
+
+        consequencia:
+          "Você consegue avançar, mas o esforço custa mais energia do que deveria.",
+
+        escolha:
+          "tudo-sozinha"
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    icone: "🥀",
+
+    horario: "14:10",
+
+    titulo:
+      "O corpo pede uma pausa",
+
+    texto:
+      "A tarde chega e o corpo parece carregar todos os dias da semana de uma só vez. A mente insiste em dizer que parar seria perder tempo.",
+
+    opcoes: [
+
+      {
+
+        icone: "☕",
+
+        titulo:
+          "Fazer uma pausa curta",
+
+        descricao:
+          "Beber água e respirar por alguns minutos.",
+
+        efeitos: {
+
+          esperanca: 4,
+          energia: 9,
+          coragem: 3,
+          apoio: 2
+
+        },
+
+        consequencia:
+          "A pausa não resolve tudo, mas devolve um pequeno espaço dentro de você.",
+
+        escolha:
+          "pausa"
+
+      },
+
+      {
+
+        icone: "🏃",
+
+        titulo:
+          "Continuar sem parar",
+
+        descricao:
+          "Ignorar o cansaço e seguir no limite.",
+
+        efeitos: {
+
+          esperanca: -4,
+          energia: -14,
+          coragem: 5,
+          apoio: -3
+
+        },
+
+        consequencia:
+          "Você continua, mas o corpo começa a falar mais alto. Força sem cuidado também pode machucar.",
+
+        escolha:
+          "continuar-limite"
+
+      },
+
+      {
+
+        icone: "💬",
+
+        titulo:
+          "Admitir que está cansada",
+
+        descricao:
+          "Reconhecer o sentimento sem se julgar.",
+
+        efeitos: {
+
+          esperanca: 6,
+          energia: 5,
+          coragem: 9,
+          apoio: 6
+
+        },
+
+        consequencia:
+          "Dar nome ao cansaço faz você perceber que ele existe, mas não define quem você é.",
+
+        escolha:
+          "admitir-cansaco"
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    icone: "🏋️",
+
+    horario: "18:20",
+
+    titulo:
+      "A decisão depois do trabalho",
+
+    texto:
+      "O dia já exigiu muito. Ainda existe a academia, mas o corpo e a mente não parecem concordar sobre o que fazer.",
+
+    opcoes: [
+
+      {
+
+        icone: "🌿",
+
+        titulo:
+          "Fazer um treino leve",
+
+        descricao:
+          "Movimentar o corpo sem ultrapassar o limite.",
+
+        efeitos: {
+
+          esperanca: 5,
+          energia: -3,
+          coragem: 6,
+          apoio: 2
+
+        },
+
+        consequencia:
+          "Você escolhe movimento sem punição. Hoje, fazer menos também pode ser suficiente.",
+
+        escolha:
+          "treino-leve"
+
+      },
+
+      {
+
+        icone: "🛌",
+
+        titulo:
+          "Descansar sem culpa",
+
+        descricao:
+          "Reconhecer que hoje o corpo precisa de pausa.",
+
+        efeitos: {
+
+          esperanca: 7,
+          energia: 13,
+          coragem: 8,
+          apoio: 4
+
+        },
+
+        consequencia:
+          "Você escolhe descansar. Não como desistência, mas como cuidado.",
+
+        escolha:
+          "descansar"
+
+      },
+
+      {
+
+        icone: "🔥",
+
+        titulo:
+          "Treinar além do limite",
+
+        descricao:
+          "Tentar compensar o dia com esforço intenso.",
+
+        efeitos: {
+
+          esperanca: -3,
+          energia: -16,
+          coragem: 5,
+          apoio: -2
+
+        },
+
+        consequencia:
+          "O esforço mostra determinação, mas também lembra que você não precisa se machucar para provar sua força.",
+
+        escolha:
+          "alem-limite"
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    icone: "🧠",
+
+    horario: "20:45",
+
+    titulo:
+      "Os pensamentos ficam mais altos",
+
+    texto:
+      "Ao chegar em casa, o silêncio abre espaço para pensamentos antigos: a rotina, o medo de não ser suficiente e a sensação de viver os mesmos dias.",
+
+    opcoes: [
+
+      {
+
+        icone: "🌧️",
+
+        titulo:
+          "Acreditar nos pensamentos ruins",
+
+        descricao:
+          "Deixar que eles decidam como você se enxerga.",
+
+        efeitos: {
+
+          esperanca: -15,
+          energia: -8,
+          coragem: -7,
+          apoio: -5
+
+        },
+
+        consequencia:
+          "Por alguns instantes, os pensamentos parecem verdades. Mas sentir algo não significa que aquilo define você.",
+
+        escolha:
+          "acreditar-pensamentos"
+
+      },
+
+      {
+
+        icone: "🌬️",
+
+        titulo:
+          "Respirar e observar",
+
+        descricao:
+          "Perceber os pensamentos sem obedecer a todos eles.",
+
+        efeitos: {
+
+          esperanca: 8,
+          energia: 5,
+          coragem: 8,
+          apoio: 3
+
+        },
+
+        consequencia:
+          "Você observa os pensamentos passarem. Eles continuam ali, mas deixam de controlar todo o espaço.",
+
+        escolha:
+          "observar"
+
+      },
+
+      {
+
+        icone: "📝",
+
+        titulo:
+          "Escrever o que sente",
+
+        descricao:
+          "Transformar o peso em palavras.",
+
+        efeitos: {
+
+          esperanca: 7,
+          energia: 3,
+          coragem: 9,
+          apoio: 4
+
+        },
+
+        consequencia:
+          "Ao escrever, você organiza por fora aquilo que parecia impossível de entender por dentro.",
+
+        escolha:
+          "escrever"
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    icone: "📱",
+
+    horario: "21:17",
+
+    titulo:
+      "Uma mensagem de Rafihx",
+
+    texto:
+      "O celular vibra. É uma mensagem perguntando como você está de verdade. Você decide como responder.",
+
+    opcoes: [
+
+      {
+
+        icone: "🥹",
+
+        titulo:
+          "Contar tudo o que está sentindo",
+
+        descricao:
+          "Permitir que alguém conheça o peso do dia.",
+
+        efeitos: {
+
+          esperanca: 12,
+          energia: 5,
+          coragem: 10,
+          apoio: 18
+
+        },
+
+        consequencia:
+          "Você abre o coração. Do outro lado, não existe julgamento. Existe alguém disposto a escutar.",
+
+        escolha:
+          "contar-tudo"
+
+      },
+
+      {
+
+        icone: "🤍",
+
+        titulo:
+          "Dizer que precisa de um tempo",
+
+        descricao:
+          "Ser sincera sem precisar explicar tudo agora.",
+
+        efeitos: {
+
+          esperanca: 7,
+          energia: 7,
+          coragem: 8,
+          apoio: 9
+
+        },
+
+        consequencia:
+          "Você pede espaço com sinceridade. Ser respeitada também é uma forma de acolhimento.",
+
+        escolha:
+          "pedir-tempo"
+
+      },
+
+      {
+
+        icone: "🙂",
+
+        titulo:
+          "Dizer apenas que está bem",
+
+        descricao:
+          "Evitar a conversa e esconder o peso.",
+
+        efeitos: {
+
+          esperanca: -4,
+          energia: -4,
+          coragem: -3,
+          apoio: -10
+
+        },
+
+        consequencia:
+          "A conversa termina rápido, mas a vontade de ser compreendida continua ali.",
+
+        escolha:
+          "dizer-bem"
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    icone: "🚪",
+
+    horario: "23:04",
+
+    titulo:
+      "A porta no fim do dia",
+
+    texto:
+      "Antes de dormir, quatro portas aparecem. Cada uma representa uma forma de terminar esse dia e seguir para o próximo.",
+
+    opcoes: [
+
+      {
+
+        icone: "🌱",
+
+        titulo:
+          "Escolher recomeçar",
+
+        descricao:
+          "Aceitar que amanhã pode ser diferente.",
+
+        efeitos: {
+
+          esperanca: 13,
+          energia: 5,
+          coragem: 8,
+          apoio: 5
+
+        },
+
+        consequencia:
+          "Você não apaga o dia difícil. Apenas decide que ele não terá a última palavra.",
+
+        escolha:
+          "recomecar"
+
+      },
+
+      {
+
+        icone: "🫂",
+
+        titulo:
+          "Segurar a mão de Rafihx",
+
+        descricao:
+          "Permitir que alguém caminhe ao seu lado.",
+
+        efeitos: {
+
+          esperanca: 11,
+          energia: 6,
+          coragem: 7,
+          apoio: 16
+
+        },
+
+        consequencia:
+          "Você percebe que não precisa atravessar todos os caminhos sozinha.",
+
+        escolha:
+          "segurar-mao"
+
+      },
+
+      {
+
+        icone: "🌙",
+
+        titulo:
+          "Escolher descansar",
+
+        descricao:
+          "Encerrar o dia com cuidado e silêncio.",
+
+        efeitos: {
+
+          esperanca: 8,
+          energia: 15,
+          coragem: 7,
+          apoio: 4
+
+        },
+
+        consequencia:
+          "Você deixa o corpo descansar. Algumas respostas podem esperar pelo amanhecer.",
+
+        escolha:
+          "descanso-final"
+
+      },
+
+      {
+
+        icone: "🕯️",
+
+        titulo:
+          "Continuar mesmo com medo",
+
+        descricao:
+          "Aceitar a incerteza e seguir em frente.",
+
+        efeitos: {
+
+          esperanca: 7,
+          energia: -2,
+          coragem: 15,
+          apoio: 2
+
+        },
+
+        consequencia:
+          "O medo não desaparece, mas você descobre que consegue caminhar mesmo com ele ao lado.",
+
+        escolha:
+          "seguir-com-medo"
+
+      }
+
+    ]
+
+  }
+
+];
+
+function abrirHistoria() {
+
+  esconderTudo();
+
+  document
+    .getElementById("telaHistoria")
+    .classList
+    .add("ativa");
+
+  iniciarHistoria();
+
+}
+
+function iniciarHistoria() {
+
+  capituloHistoria = 0;
+
+  atributosHistoria = {
+
+    esperanca: 50,
+    energia: 50,
+    coragem: 50,
+    apoio: 50
+
+  };
+
+  escolhasRealizadas = [];
+
+  atualizarIndicadoresHistoria();
+
+  mostrarCapituloHistoria();
+
+}
+
+function mostrarCapituloHistoria() {
+
+  const capitulo =
+    capitulosHistoria[
+      capituloHistoria
+    ];
+
+  document
+    .getElementById("capituloAtual")
+    .textContent =
+    `Capítulo ${
+      capituloHistoria + 1
+    } de ${
+      capitulosHistoria.length
+    }`;
+
+  const porcentagem =
+    (
+      capituloHistoria /
+      capitulosHistoria.length
+    ) * 100;
+
+  document
+    .getElementById(
+      "linhaProgressoHistoria"
+    )
+    .style
+    .width =
+    `${porcentagem}%`;
+
+  document
+    .getElementById("iconeHistoria")
+    .textContent =
+    capitulo.icone;
+
+  document
+    .getElementById("horarioHistoria")
+    .textContent =
+    capitulo.horario;
+
+  document
+    .getElementById("tituloHistoria")
+    .textContent =
+    capitulo.titulo;
+
+  document
+    .getElementById("textoHistoria")
+    .textContent =
+    capitulo.texto;
+
+  const mensagemConsequencia =
+    document.getElementById(
+      "mensagemConsequencia"
+    );
+
+  mensagemConsequencia.classList.remove(
+    "visivel"
+  );
+
+  mensagemConsequencia.textContent = "";
+
+  criarOpcoesHistoria(
+    capitulo.opcoes
+  );
+
+}
+
+function criarOpcoesHistoria(opcoes) {
+
+  const area =
+    document.getElementById(
+      "opcoesHistoria"
+    );
+
+  area.innerHTML = "";
+
+  opcoes.forEach(
+    (
+      opcao,
+      indice
+    ) => {
+
+      const botao =
+        document.createElement(
+          "button"
+        );
+
+      botao.className =
+        "opcao-historia";
+
+      botao.innerHTML = `
+
+        <span
+          class="opcao-historia-icone"
+        >
+          ${opcao.icone}
+        </span>
+
+        <span
+          class="opcao-historia-texto"
+        >
+
+          <strong>
+            ${opcao.titulo}
+          </strong>
+
+          <span>
+            ${opcao.descricao}
+          </span>
+
+        </span>
+
+      `;
+
+      botao.onclick = function() {
+
+        escolherOpcaoHistoria(
+          opcao,
+          indice
+        );
+
+      };
+
+      area.appendChild(botao);
+
+    }
+  );
+
+}
+
+function escolherOpcaoHistoria(
+  opcao,
+  indice
+) {
+
+  escolhasRealizadas.push(
+    opcao.escolha
+  );
+
+  aplicarEfeitosHistoria(
+    opcao.efeitos
+  );
+
+  const mensagem =
+    document.getElementById(
+      "mensagemConsequencia"
+    );
+
+  mensagem.textContent =
+    opcao.consequencia;
+
+  mensagem.classList.add(
+    "visivel"
+  );
+
+  const area =
+    document.getElementById(
+      "opcoesHistoria"
+    );
+
+  area.innerHTML = "";
+
+  const botaoContinuar =
+    document.createElement(
+      "button"
+    );
+
+  botaoContinuar.className =
+    "botao botao-principal";
+
+  if (
+    capituloHistoria ===
+    capitulosHistoria.length - 1
+  ) {
+
+    botaoContinuar.innerHTML =
+      "Descobrir meu final →";
+
+  } else {
+
+    botaoContinuar.innerHTML =
+      "Continuar a história →";
+
+  }
+
+  botaoContinuar.onclick =
+    avancarHistoria;
+
+  area.appendChild(
+    botaoContinuar
+  );
+
+}
+
+function aplicarEfeitosHistoria(
+  efeitos
+) {
+
+  atributosHistoria.esperanca +=
+    efeitos.esperanca || 0;
+
+  atributosHistoria.energia +=
+    efeitos.energia || 0;
+
+  atributosHistoria.coragem +=
+    efeitos.coragem || 0;
+
+  atributosHistoria.apoio +=
+    efeitos.apoio || 0;
+
+  limitarAtributosHistoria();
+
+  atualizarIndicadoresHistoria();
+
+}
+
+function limitarAtributosHistoria() {
+
+  Object.keys(
+    atributosHistoria
+  ).forEach(
+    atributo => {
+
+      if (
+        atributosHistoria[
+          atributo
+        ] > 100
+      ) {
+
+        atributosHistoria[
+          atributo
+        ] = 100;
+
+      }
+
+      if (
+        atributosHistoria[
+          atributo
+        ] < 0
+      ) {
+
+        atributosHistoria[
+          atributo
+        ] = 0;
+
+      }
+
+    }
+  );
+
+}
+
+function atualizarIndicadoresHistoria() {
+
+  const dados = [
+
+    {
+      idValor:
+        "valorEsperanca",
+      idBarra:
+        "barraEsperanca",
+      valor:
+        atributosHistoria.esperanca
+    },
+
+    {
+      idValor:
+        "valorEnergia",
+      idBarra:
+        "barraEnergia",
+      valor:
+        atributosHistoria.energia
+    },
+
+    {
+      idValor:
+        "valorCoragem",
+      idBarra:
+        "barraCoragem",
+      valor:
+        atributosHistoria.coragem
+    },
+
+    {
+      idValor:
+        "valorApoio",
+      idBarra:
+        "barraApoio",
+      valor:
+        atributosHistoria.apoio
+    }
+
+  ];
+
+  dados.forEach(
+    dado => {
+
+      document
+        .getElementById(
+          dado.idValor
+        )
+        .textContent =
+        dado.valor;
+
+      document
+        .getElementById(
+          dado.idBarra
+        )
+        .style
+        .width =
+        `${dado.valor}%`;
+
+    }
+  );
+
+}
+
+function avancarHistoria() {
+
+  capituloHistoria++;
+
+  if (
+    capituloHistoria >=
+    capitulosHistoria.length
+  ) {
+
+    mostrarFinalHistoria();
+
+    return;
+
+  }
+
+  mostrarCapituloHistoria();
+
+}
+
+</script>
+    <!-- ========================= -->
+    <!-- TELA DE FINAL -->
+    <!-- ========================= -->
+
+    <section
+      id="telaFinal"
+      class="tela"
+    >
+
+      <div class="painel-final">
+
+        <div
+          id="iconeFinal"
+          class="icone-final"
+        >
+          ✨
+        </div>
+
+        <span class="mini-etiqueta">
+          Final desbloqueado
+        </span>
+
+        <h2 id="tituloFinal">
+          Luz Depois da Tempestade
+        </h2>
+
+        <p
+          id="descricaoFinal"
+          class="descricao-final"
+        >
+          Você chegou ao fim da jornada.
+        </p>
+
+        <div class="frase-final">
+
+          <span>Para Gaby</span>
+
+          <p id="mensagemFinal">
+            Você não precisa enfrentar tudo sozinha.
+          </p>
+
+        </div>
+
+        <div class="resultado-atributos">
+
+          <div class="resultado-item">
+            <span>❤️ Esperança</span>
+            <strong id="resultadoEsperanca">
+              0
+            </strong>
+          </div>
+
+          <div class="resultado-item">
+            <span>🌙 Energia</span>
+            <strong id="resultadoEnergia">
+              0
+            </strong>
+          </div>
+
+          <div class="resultado-item">
+            <span>🌸 Coragem</span>
+            <strong id="resultadoCoragem">
+              0
+            </strong>
+          </div>
+
+          <div class="resultado-item">
+            <span>🤝 Apoio</span>
+            <strong id="resultadoApoio">
+              0
+            </strong>
+          </div>
+
+        </div>
+
+        <button
+          class="botao botao-secundario botao-diario"
+          onclick="alternarDiario()"
+        >
+          📖 Ver minhas decisões
+        </button>
+
+        <div
+          id="diarioEscolhas"
+          class="diario-escolhas"
+        >
+
+          <div class="titulo-diario">
+
+            <div>
+              <span>📖 Diário da jornada</span>
+
+              <h3>
+                As escolhas que formaram seu final
+              </h3>
+            </div>
+
+          </div>
+
+          <div
+            id="listaEscolhas"
+            class="lista-escolhas"
+          ></div>
+
+        </div>
+
+        <div class="acoes-final">
+
+          <button
+            class="botao botao-principal"
+            onclick="jogarHistoriaNovamente()"
+          >
+            Jogar novamente
+          </button>
+
+          <button
+            class="botao botao-secundario"
+            onclick="abrirCaixas()"
+          >
+            Voltar para as caixas
+          </button>
+
+          <button
+            class="botao botao-secundario"
+            onclick="abrirMenu()"
+          >
+            Menu principal
+          </button>
+
+        </div>
+
+        <p class="assinatura-final">
+          Feito com carinho por Rafihx para Gaby ❤️
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+<style>
+
+.painel-final {
+  position: relative;
+
+  padding:
+    clamp(30px, 7vw, 70px);
+
+  overflow: hidden;
+
+  text-align: center;
+
+  border:
+    1px solid var(--borda);
+
+  border-radius:
+    var(--raio-grande);
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 126, 182, 0.2),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(143, 124, 255, 0.18),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  box-shadow: var(--sombra);
+
+  animation:
+    surgirFinal 0.7s ease;
+}
+
+@keyframes surgirFinal {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(18px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+.icone-final {
+  margin-bottom: 20px;
+
+  font-size:
+    clamp(4.5rem, 15vw, 8rem);
+
+  animation:
+    pulsarFinal
+    3s ease-in-out infinite;
+}
+
+@keyframes pulsarFinal {
+
+  0%,
+  100% {
+    transform:
+      scale(1);
+  }
+
+  50% {
+    transform:
+      scale(1.08);
+  }
+
+}
+
+.painel-final h2 {
+  max-width: 830px;
+
+  margin:
+    18px auto 16px;
+
+  font-size:
+    clamp(2.4rem, 8vw, 5rem);
+
+  line-height: 1;
+
+  letter-spacing: -0.055em;
+}
+
+.descricao-final {
+  max-width: 720px;
+
+  margin:
+    0 auto 29px;
+
+  color:
+    var(--texto-suave);
+
+  font-size:
+    clamp(1rem, 2.6vw, 1.17rem);
+
+  line-height: 1.75;
+}
+
+.frase-final {
+  max-width: 750px;
+
+  margin:
+    0 auto 28px;
+
+  padding:
+    clamp(22px, 5vw, 35px);
+
+  border:
+    1px solid var(--borda);
+
+  border-radius:
+    23px;
+
+  background:
+    rgba(255, 255, 255, 0.038);
+}
+
+.frase-final span {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color:
+    #cfc8ff;
+
+  font-size: 0.78rem;
+  font-weight: 900;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.frase-final p {
+  color:
+    #f3f2fa;
+
+  font-size:
+    clamp(1.05rem, 3vw, 1.28rem);
+
+  line-height: 1.8;
+}
+
+.resultado-atributos {
+  max-width: 800px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin:
+    0 auto 25px;
+}
+
+.resultado-item {
+  padding: 17px 11px;
+
+  border:
+    1px solid var(--borda);
+
+  border-radius: 17px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+}
+
+.resultado-item span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color:
+    var(--texto-suave);
+
+  font-size: 0.78rem;
+}
+
+.resultado-item strong {
+  font-size: 1.3rem;
+}
+
+.botao-diario {
+  margin-bottom: 20px;
+}
+
+.diario-escolhas {
+  max-width: 800px;
+
+  display: none;
+
+  margin:
+    0 auto 27px;
+
+  padding: 24px;
+
+  text-align: left;
+
+  border:
+    1px solid var(--borda);
+
+  border-radius: 22px;
+
+  background:
+    rgba(0, 0, 0, 0.16);
+}
+
+.diario-escolhas.aberto {
+  display: block;
+
+  animation:
+    abrirDiario 0.4s ease;
+}
+
+@keyframes abrirDiario {
+
+  from {
+    opacity: 0;
+    transform:
+      translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0);
+  }
+
+}
+
+.titulo-diario {
+  margin-bottom: 18px;
+}
+
+.titulo-diario span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color:
+    var(--texto-suave);
+
+  font-size: 0.82rem;
+}
+
+.titulo-diario h3 {
+  font-size:
+    clamp(1.3rem, 4vw, 1.8rem);
+}
+
+.lista-escolhas {
+  display: grid;
+  gap: 10px;
+}
+
+.item-escolha {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 14px;
+
+  border:
+    1px solid var(--borda);
+
+  border-radius: 15px;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+}
+
+.numero-escolha {
+  min-width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+
+  font-weight: 900;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(143, 124, 255, 0.27),
+      rgba(255, 126, 182, 0.18)
+    );
+}
+
+.texto-escolha strong {
+  display: block;
+
+  margin-bottom: 3px;
+}
+
+.texto-escolha span {
+  color:
+    var(--texto-suave);
+
+  font-size: 0.8rem;
+}
+
+.acoes-final {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 11px;
+
+  margin-top: 10px;
+}
+
+.assinatura-final {
+  margin-top: 30px;
+
+  color:
+    rgba(255, 255, 255, 0.55);
+
+  font-size: 0.82rem;
+}
+
+.particula-coracao {
+  position: fixed;
+  z-index: 200;
+
+  pointer-events: none;
+
+  font-size: 1.3rem;
+
+  animation:
+    subirCoracao
+    2.8s ease-out forwards;
+}
+
+@keyframes subirCoracao {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(10px)
+      scale(0.7)
+      rotate(0deg);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(-170px)
+      scale(1.25)
+      rotate(18deg);
+  }
+
+}
+
+@media (max-width: 720px) {
+
+  .painel-final {
+    padding:
+      35px 17px;
+  }
+
+  .resultado-atributos {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .acoes-final {
+    flex-direction: column;
+  }
+
+  .acoes-final .botao {
+    width: 100%;
+  }
+
+}
+
+</style>
+
+<script>
+
+const nomesDasEscolhas = {
+
+  "levantar":
+    "Você decidiu levantar e tentar.",
+
+  "respirar":
+    "Você respeitou o próprio ritmo.",
+
+  "fingir":
+    "Você tentou esconder o que sentia.",
+
+  "organizar":
+    "Você organizou as tarefas por prioridade.",
+
+  "pedir-ajuda":
+    "Você permitiu que alguém ajudasse.",
+
+  "tudo-sozinha":
+    "Você tentou carregar tudo sozinha.",
+
+  "pausa":
+    "Você fez uma pausa para respirar.",
+
+  "continuar-limite":
+    "Você continuou mesmo sem energia.",
+
+  "admitir-cansaco":
+    "Você reconheceu que estava cansada.",
+
+  "treino-leve":
+    "Você escolheu um treino mais leve.",
+
+  "descansar":
+    "Você descansou sem se culpar.",
+
+  "alem-limite":
+    "Você tentou ultrapassar o próprio limite.",
+
+  "acreditar-pensamentos":
+    "Você deixou os pensamentos ruins falarem mais alto.",
+
+  "observar":
+    "Você observou os pensamentos sem obedecer a eles.",
+
+  "escrever":
+    "Você transformou o que sentia em palavras.",
+
+  "contar-tudo":
+    "Você abriu o coração para Rafihx.",
+
+  "pedir-tempo":
+    "Você pediu tempo com sinceridade.",
+
+  "dizer-bem":
+    "Você escondeu parte do que sentia.",
+
+  "recomecar":
+    "Você decidiu acreditar em um novo amanhã.",
+
+  "segurar-mao":
+    "Você segurou a mão de Rafihx.",
+
+  "descanso-final":
+    "Você terminou o dia escolhendo descansar.",
+
+  "seguir-com-medo":
+    "Você continuou mesmo sentindo medo."
+
+};
+
+function mostrarFinalHistoria() {
+
+  esconderTudo();
+
+  document
+    .getElementById("telaFinal")
+    .classList
+    .add("ativa");
+
+  document
+    .getElementById(
+      "linhaProgressoHistoria"
+    )
+    .style
+    .width =
+    "100%";
+
+  const final =
+    descobrirFinalHistoria();
+
+  document
+    .getElementById("iconeFinal")
+    .textContent =
+    final.icone;
+
+  document
+    .getElementById("tituloFinal")
+    .textContent =
+    final.titulo;
+
+  document
+    .getElementById("descricaoFinal")
+    .textContent =
+    final.descricao;
+
+  document
+    .getElementById("mensagemFinal")
+    .textContent =
+    final.mensagem;
+
+  document
+    .getElementById(
+      "resultadoEsperanca"
+    )
+    .textContent =
+    atributosHistoria.esperanca;
+
+  document
+    .getElementById(
+      "resultadoEnergia"
+    )
+    .textContent =
+    atributosHistoria.energia;
+
+  document
+    .getElementById(
+      "resultadoCoragem"
+    )
+    .textContent =
+    atributosHistoria.coragem;
+
+  document
+    .getElementById(
+      "resultadoApoio"
+    )
+    .textContent =
+    atributosHistoria.apoio;
+
+  criarDiarioDasEscolhas();
+
+  salvarFinalDesbloqueado(
+    final.titulo
+  );
+
+  criarChuvaDeCoracoes();
+
+}
+
+function descobrirFinalHistoria() {
+
+  const temEscolha =
+    escolha =>
+    escolhasRealizadas.includes(
+      escolha
+    );
+
+  const media =
+    (
+      atributosHistoria.esperanca +
+      atributosHistoria.energia +
+      atributosHistoria.coragem +
+      atributosHistoria.apoio
+    ) / 4;
+
+  /*
+    FINAL SECRETO:
+    exige acolhimento,
+    sinceridade e apoio.
+  */
+
+  if (
+    temEscolha("respirar") &&
+    temEscolha("pedir-ajuda") &&
+    temEscolha("admitir-cansaco") &&
+    temEscolha("descansar") &&
+    temEscolha("contar-tudo") &&
+    temEscolha("segurar-mao")
+  ) {
+
+    return {
+
+      icone: "👑",
+
+      titulo:
+        "Você Sempre Foi Suficiente",
+
+      descricao:
+        "Você encontrou o final secreto. Em vez de tentar vencer tudo sozinha, escolheu respeitar seus sentimentos, cuidar de si e permitir que alguém caminhasse ao seu lado.",
+
+      mensagem:
+        "Gaby, você não precisa se tornar outra pessoa para merecer amor. Você já merece carinho nos dias bons, nos dias cansativos, nos dias confusos e até nos dias em que não sabe explicar o que sente. Em todos os caminhos, eu ainda escolheria você."
+
+    };
+
+  }
+
+  if (
+    atributosHistoria.apoio >= 80 &&
+    (
+      temEscolha("contar-tudo") ||
+      temEscolha("segurar-mao")
+    )
+  ) {
+
+    return {
+
+      icone: "❤️",
+
+      titulo:
+        "Sempre Juntos",
+
+      descricao:
+        "Você percebeu que aceitar apoio não tira sua força. Pelo contrário: deixa a caminhada mais leve e verdadeira.",
+
+      mensagem:
+        "Você não precisa carregar o mundo inteiro nas costas. Quando o dia pesar, existe uma mão procurando a sua. Rafihx continua aqui, não para decidir por você, mas para caminhar ao seu lado."
+
+    };
+
+  }
+
+  if (
+    atributosHistoria.energia >= 80 &&
+    (
+      temEscolha("descansar") ||
+      temEscolha("descanso-final")
+    )
+  ) {
+
+    return {
+
+      icone: "🌙",
+
+      titulo:
+        "Descansar Também é Coragem",
+
+      descricao:
+        "Você ouviu os sinais do corpo e entendeu que uma pausa não é o fim da jornada.",
+
+      mensagem:
+        "Gaby, você não precisa se machucar para provar que é forte. Descansar não apaga tudo o que você fez. Apenas cuida da pessoa que continuará amanhã."
+
+    };
+
+  }
+
+  if (
+    atributosHistoria.coragem >= 85
+  ) {
+
+    return {
+
+      icone: "🌸",
+
+      titulo:
+        "Coragem Silenciosa",
+
+      descricao:
+        "Mesmo com medo, cansaço e incerteza, você encontrou coragem para seguir e reconhecer o que sentia.",
+
+      mensagem:
+        "Nem toda coragem faz barulho. Às vezes, ela aparece quando você levanta, respira, admite que está cansada e ainda decide continuar. Essa força sempre esteve dentro de você."
+
+    };
+
+  }
+
+  if (
+    atributosHistoria.esperanca >= 82
+  ) {
+
+    return {
+
+      icone: "☀️",
+
+      titulo:
+        "Luz Depois da Tempestade",
+
+      descricao:
+        "O dia não foi perfeito, mas você não permitiu que os momentos difíceis apagassem toda a esperança.",
+
+      mensagem:
+        "Alguns dias parecem tempestades, mas nenhuma chuva dura para sempre. Mesmo quando você não consegue enxergar a luz, ela continua procurando um jeito de alcançar você."
+
+    };
+
+  }
+
+  if (
+    temEscolha("recomecar")
+  ) {
+
+    return {
+
+      icone: "🌱",
+
+      titulo:
+        "Um Novo Amanhã",
+
+      descricao:
+        "Você não apagou os momentos difíceis. Apenas decidiu que ainda existiam novas possibilidades esperando pelo próximo dia.",
+
+      mensagem:
+        "Recomeçar não significa esquecer o que aconteceu. Significa olhar para tudo o que passou e ainda assim permitir que amanhã seja diferente."
+
+    };
+
+  }
+
+  if (
+    atributosHistoria.apoio <= 35
+  ) {
+
+    return {
+
+      icone: "🕯️",
+
+      titulo:
+        "A Menina que Tentou Sozinha",
+
+      descricao:
+        "Você chegou até o fim carregando muito em silêncio. Sua força foi enorme, mas o caminho não precisava ter sido tão solitário.",
+
+      mensagem:
+        "Você conseguiu chegar até aqui. Mas não precisa provar novamente que consegue fazer tudo sozinha. Também existe amor em permitir que alguém conheça seus dias difíceis."
+
+    };
+
+  }
+
+  if (
+    atributosHistoria.energia <= 30
+  ) {
+
+    return {
+
+      icone: "🌧️",
+
+      titulo:
+        "O Dia que Pediu uma Pausa",
+
+      descricao:
+        "Você atravessou o dia mesmo com pouca energia. Agora, o corpo e a mente precisam de cuidado.",
+
+      mensagem:
+        "Hoje você fez o que conseguiu. Isso basta. Algumas batalhas não precisam de mais força; precisam de silêncio, descanso e um lugar seguro."
+
+    };
+
+  }
+
+  if (media >= 62) {
+
+    return {
+
+      icone: "🌈",
+
+      titulo:
+        "Esperança Renovada",
+
+      descricao:
+        "Suas escolhas criaram equilíbrio entre coragem, descanso, apoio e esperança.",
+
+      mensagem:
+        "Você não precisa ter todas as respostas. Basta continuar escolhendo aquilo que cuida do seu coração, mesmo que seja apenas um pequeno passo de cada vez."
+
+    };
+
+  }
+
+  return {
+
+    icone: "🌙",
+
+    titulo:
+      "Recomeço",
+
+    descricao:
+      "Nem tudo terminou perfeitamente, mas você conseguiu atravessar o dia e encontrou uma nova chance para tentar novamente.",
+
+    mensagem:
+      "Um final difícil não precisa ser o fim de toda a história. Você pode respirar, descansar e começar novamente quando estiver pronta."
+
+  };
+
+}
+
+function criarDiarioDasEscolhas() {
+
+  const lista =
+    document.getElementById(
+      "listaEscolhas"
+    );
+
+  lista.innerHTML = "";
+
+  escolhasRealizadas.forEach(
+    (
+      escolha,
+      indice
+    ) => {
+
+      const capitulo =
+        capitulosHistoria[indice];
+
+      const item =
+        document.createElement(
+          "div"
+        );
+
+      item.className =
+        "item-escolha";
+
+      item.innerHTML = `
+
+        <div class="numero-escolha">
+          ${indice + 1}
+        </div>
+
+        <div class="texto-escolha">
+
+          <strong>
+            ${
+              capitulo
+              ? capitulo.titulo
+              : "Uma escolha"
+            }
+          </strong>
+
+          <span>
+            ${
+              nomesDasEscolhas[
+                escolha
+              ] ||
+              "Você fez uma escolha importante."
+            }
+          </span>
+
+        </div>
+
+      `;
+
+      lista.appendChild(item);
+
+    }
+  );
+
+}
+
+function alternarDiario() {
+
+  document
+    .getElementById(
+      "diarioEscolhas"
+    )
+    .classList
+    .toggle("aberto");
+
+}
+
+function jogarHistoriaNovamente() {
+
+  document
+    .getElementById(
+      "diarioEscolhas"
+    )
+    .classList
+    .remove("aberto");
+
+  abrirHistoria();
+
+}
+
+function salvarFinalDesbloqueado(
+  titulo
+) {
+
+  let finaisSalvos = [];
+
+  const dados =
+    localStorage.getItem(
+      "finaisGaby"
+    );
+
+  if (dados) {
+
+    try {
+
+      finaisSalvos =
+        JSON.parse(dados);
+
+    } catch (erro) {
+
+      finaisSalvos = [];
+
+    }
+
+  }
+
+  if (
+    !finaisSalvos.includes(
+      titulo
+    )
+  ) {
+
+    finaisSalvos.push(
+      titulo
+    );
+
+  }
+
+  localStorage.setItem(
+
+    "finaisGaby",
+
+    JSON.stringify(
+      finaisSalvos
+    )
+
+  );
+
+}
+
+function criarChuvaDeCoracoes() {
+
+  const simbolos = [
+    "❤️",
+    "💗",
+    "✨",
+    "🌸",
+    "🤍"
+  ];
+
+  for (
+    let i = 0;
+    i < 24;
+    i++
+  ) {
+
+    setTimeout(
+      () => {
+
+        const particula =
+          document.createElement(
+            "span"
+          );
+
+        particula.className =
+          "particula-coracao";
+
+        particula.textContent =
+          simbolos[
+            Math.floor(
+              Math.random() *
+              simbolos.length
+            )
+          ];
+
+        particula.style.left =
+          `${
+            Math.random() * 94
+          }vw`;
+
+        particula.style.top =
+          `${
+            75 +
+            Math.random() * 20
+          }vh`;
+
+        particula.style.animationDuration =
+          `${
+            2 +
+            Math.random() * 2
+          }s`;
+
+        document.body.appendChild(
+          particula
+        );
+
+        setTimeout(
+          () => {
+
+            particula.remove();
+
+          },
+          4200
+        );
+
+      },
+      i * 95
+    );
+
+  }
+
+}
+
+/*
+  Fecha o modal ao clicar
+  na área escura.
+*/
+
+document
+  .getElementById("modalCaixa")
+  .addEventListener(
+    "click",
+    function(evento) {
+
+      if (
+        evento.target === this
+      ) {
+
+        fecharModalCaixa();
+
+      }
+
+    }
+  );
+
+/*
+  Fecha o modal
+  usando a tecla Escape.
+*/
+
+document.addEventListener(
+  "keydown",
+  function(evento) {
+
+    if (
+      evento.key === "Escape"
+    ) {
+
+      fecharModalCaixa();
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
